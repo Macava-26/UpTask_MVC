@@ -1,0 +1,28 @@
+@use 'sass:color';
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.restablecer {
+    margin-top: 5rem;
+
+    .uptask {
+        @include m.textoDegradado(v.$morado);
+
+        @include m.tablet {
+            font-size: 10rem;
+
+        }
+    }
+
+    input[type="submit"] {
+        @include m.boton(v.$morado, v.$blanco);
+        margin-left: 67%;
+    }
+
+    .acciones {
+        a {
+            color: v.$morado;
+            font-weight: 600;
+        }
+    }
+}

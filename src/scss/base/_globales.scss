@@ -1,5 +1,6 @@
 @use 'sass:color';
 @use 'base/variables' as v;
+@use 'base/mixins' as m;
 
 *, *:before, *:after {
     box-sizing: inherit;

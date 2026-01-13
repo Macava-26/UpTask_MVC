@@ -1,0 +1,19 @@
+@use 'sass:color';
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+
+.alerta{
+    padding: 1rem 1rem 1rem 2rem;
+    text-transform: uppercase;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    max-width: 80rem;
+
+    &.error{
+        background-color: color.adjust(v.$rojo, $lightness: 45%);
+        font-weight: bold;
+        border-left: 1rem solid v.$rojo;
+    }
+}

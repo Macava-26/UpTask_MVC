@@ -1,0 +1,25 @@
+@use 'sass:color';
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.confirmar {
+    margin-top: 5rem;
+
+    .uptask {
+        @include m.textoDegradado(v.$morado);
+
+        @include m.tablet {
+            font-size: 10rem;
+        }
+    }
+
+    .acciones {
+        justify-content: center;
+
+        a {
+
+            color: v.$morado;
+            font-weight: 600;
+        }
+    }
+}
