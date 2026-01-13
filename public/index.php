@@ -10,7 +10,7 @@ $router = new Router();
 //Login
 $router->get('/',[LoginController::class, 'login']);
 $router->post('/',[LoginController::class, 'login']);
-$router->get('/LOGOUT',[LoginController::class, 'logout']);
+$router->get('/logout',[LoginController::class, 'logout']);
 
 //crear Cuenta
 $router->get('/crear',[LoginController::class, 'crear']);
@@ -18,8 +18,8 @@ $router->post('/crear',[LoginController::class, 'crear']);
 
 //Olvide mi password
 
-$router->get('/olvidar',[LoginController::class, 'olvidar']);
-$router->post('/olvidar',[LoginController::class, 'olvidar']);
+$router->get('/olvide',[LoginController::class, 'olvidar']);
+$router->post('/olvide',[LoginController::class, 'olvidar']);
 
 //Reestablecer Password
 $router->get('/restablecer',[LoginController::class, 'restablecer']);

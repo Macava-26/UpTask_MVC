@@ -1,19 +1,19 @@
-<div class="contenedor">
-    <h1>UP-Task</h1>
-    <p class="tagline">Crea y Administra tus Proyectos</p>
+<div class="contenedor login">
+    <?php include_once __DIR__ . '/../templates/nombre-sitio.php';?>
 
     <div class="contenedor-sm">
         <p class="descripcion-pagina">Iniciar Sesión</p>
+        <?php include_once __DIR__ . '/../templates/alertas.php'; ?>
         <form class="formulario" method="POST" action="/">
             <div class="campo">
-                <label for="email">Email</label>
+                <label for="email">Email:</label>
                 <input type="email"
                     id="email"
                     placeholder="Tu Email"
                     name="email">
             </div>
             <div class="campo">
-                <label for="password">Password</label>
+                <label for="password">Password:</label>
                 <input type="password"
                     id="password"
                     placeholder="Tu Password"
@@ -24,8 +24,7 @@
 
         <div class="acciones">
         <a href="/crear">Aun no tienes una cuenta? Registrate!</a>
-        <a href="/olvidar">Olvidaste tu contraseña? Click Aqui!</a>
+        <a href="/olvide">Olvidaste tu contraseña?</a>
         </div>
     </div>
-
 </div>
