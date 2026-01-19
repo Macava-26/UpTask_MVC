@@ -1,10 +1,12 @@
 <div class="contenedor login">
-    <?php include_once __DIR__ . '/../templates/nombre-sitio.php';?>
+    <?php include_once __DIR__ . '/../templates/nombre-sitio.php'; ?>
 
     <div class="contenedor-sm">
         <p class="descripcion-pagina">Iniciar Sesión</p>
+
         <?php include_once __DIR__ . '/../templates/alertas.php'; ?>
-        <form class="formulario" method="POST" action="/">
+
+        <form class="formulario" method="POST" action="/" novalidate>
             <div class="campo">
                 <label for="email">Email:</label>
                 <input type="email"
@@ -23,8 +25,8 @@
         </form>
 
         <div class="acciones">
-        <a href="/crear">Aun no tienes una cuenta? Registrate!</a>
-        <a href="/olvide">Olvidaste tu contraseña?</a>
+            <a href="/crear">Aun no tienes una cuenta? Registrate!</a>
+            <a href="/olvide">Olvidaste tu contraseña?</a>
         </div>
     </div>
 </div>

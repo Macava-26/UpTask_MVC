@@ -9,7 +9,7 @@ class Usuario extends ActiveRecord
     public $id;
     public $nombre;
     public $email;
-    protected $password;
+    public $password;
     public $password2;
     public $token;
     public $confirmado;
@@ -23,7 +23,8 @@ class Usuario extends ActiveRecord
         'confirmado'
     ];
     // Método para limpiar password2 después de validar
-    public function limpiarPassword2() {
+    public function limpiarPassword2()
+    {
         $this->password2 = null;
     }
 
@@ -54,19 +55,68 @@ class Usuario extends ActiveRecord
         if (strlen($this->password) < 6) {
             self::$alertas['error'][] = 'El Password debe contener al menos 6 carácteres';
         }
-        if($this->password !== $this->password2){
+        if ($this->password !== $this->password2) {
             self::$alertas['error'][] = 'El Password debe coincidir en ambas casillas';
         }
 
         return self::$alertas;
     }
 
-    public function hashPassword(){
+    public function validarLogin()
+    {
+        if (!$this->email) {
+            self::$alertas['error'][] = 'El Email es Obligatorio';
+        }
+        if (!filter_var($this->email, FILTER_VALIDATE_EMAIL)) {
+            self::$alertas['error'][] = 'El Email no Valido';
+        }
+        if (!$this->password) {
+            self::$alertas['error'][] = 'El Password es Obligatorio';
+        }
+
+        return self::$alertas;
+    }
+
+
+    //Validar el Email
+    public function validarEmail()
+    {
+        if (!$this->email) {
+            self::$alertas['error'][] = 'El Email es Obligatorio';
+        }
+
+        if (!filter_var($this->email, FILTER_VALIDATE_EMAIL)) {
+            self::$alertas['error'][] = 'El Email no Valido';
+        }
+
+        return self::$alertas;
+    }
+
+    public function validarPassword()
+    {
+
+        if (!$this->password) {
+            self::$alertas['error'][] = 'El Password es Obligatorio';
+        }
+        if (strlen($this->password) < 6) {
+            self::$alertas['error'][] = 'El Password debe contener al menos 6 carácteres';
+        }
+        if ($this->password !== $this->password2) {
+            self::$alertas['error'][] = 'El Password debe coincidir en ambas casillas';
+        }
+
+        return self::$alertas;
+    }
+
+
+    public function hashPassword()
+    {
         $this->password = password_hash($this->password, PASSWORD_BCRYPT);
     }
 
     //Generar TOKEN
-    public function crearToken() {
+    public function crearToken()
+    {
         $this->token = md5(uniqid());
     }
 }
