@@ -1,0 +1,21 @@
+@use 'sass:color';
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+
+.barra{
+    background: linear-gradient(to left, v.$morado 0%, color.scale(v.$blanco, $lightness: 10%) 100%);
+    color: v.$blanco;
+    padding: 1rem 2rem;
+    box-shadow:  1px 12px 9px -13px v.$negro;
+
+    p{
+        text-align: right;
+        margin-right: 1rem;
+        color: v.$blanco;
+        font-weight: bold;
+    }
+}
+    .cerrar-sesion {
+        text-align: right;
+    }

@@ -1,0 +1,36 @@
+@use 'sass:color';
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+
+.sidebar {
+    background: v.$morado;
+    background: radial-gradient(100deg, v.$morado 0%, rgba(188, 70, 252, 1) 100%);
+    padding: 2rem;
+
+    h2 {
+        color: v.$blanco;
+        margin: 0;
+        text-align: center;
+    }
+
+    .sidebar-nav {
+        margin-top: 5rem;
+
+        a {
+            color: v.$blanco;
+            display: block;
+            margin-bottom: 1rem;
+            padding: .5rem;
+            transition-property: background-color;
+            transition-duration: 300ms;
+            font-weight: bold;
+
+            &:hover {
+                background-color: color.adjust(v.$morado, $lightness: -30%);
+                border-radius: .5rem;
+                
+            }
+        }
+    }
+}
