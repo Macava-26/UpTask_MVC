@@ -81,7 +81,5 @@ class Email
 
 
         $mail->send();
-    
     }
-
 }

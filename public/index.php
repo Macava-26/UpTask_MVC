@@ -33,6 +33,11 @@ $router->get('/confirmar',[LoginController::class, 'confirmar']);
 
 //Zona de Proyectos
 $router->get('/dashboard',[DashboardController::class, 'index']);
+$router->get('/crear-proyectos',[DashboardController::class, 'crear_proyecto']);
+$router->post('/crear-proyectos',[DashboardController::class, 'crear_proyecto']);
+$router->get('/proyecto',[DashboardController::class, 'proyecto']);
+$router->get('/perfil',[DashboardController::class, 'perfil']);
+
 
 
 
