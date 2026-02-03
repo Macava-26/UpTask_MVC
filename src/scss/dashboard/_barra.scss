@@ -3,19 +3,40 @@
 @use 'base/mixins' as m;
 
 
-.barra{
+.barra {
     background: linear-gradient(to left, v.$morado 0%, color.scale(v.$blanco, $lightness: 10%) 100%);
     color: v.$blanco;
     padding: 1rem 2rem;
-    box-shadow:  1px 12px 9px -13px v.$negro;
+    box-shadow: 1px 12px 9px -13px v.$negro;
 
-    p{
-        text-align: right;
-        margin-right: 1rem;
-        color: v.$blanco;
-        font-weight: bold;
+    @include m.tablet {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        p {
+            margin: .5rem;
+            color: v.$grisOscuro;
+            font-weight: bold;
+        }
+        span {
+            color: v.$morado;
+            text-transform: none;
+        }
     }
+
+
 }
-    .cerrar-sesion {
-        text-align: right;
+
+.cerrar-sesion {
+    text-align: right;
+    color: v.$negro;
+    font-weight: bold;
+    padding: 1rem;
+
+    &:hover {
+        color: color.adjust(v.$morado, $lightness: -30%);
+
     }
+
+}

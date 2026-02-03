@@ -1,8 +1,8 @@
 <aside class="sidebar">
     <h2>Up-Task</h2>
     <nav class="sidebar-nav">
-        <a href="/dashboard">Proyectos</a>
-        <a href="/crear-proyecto">Crear Proyecto</a>
-        <a href="/perfil">Perfil</a>
+        <a class="<?php echo ($titulo === 'Proyectos') ? 'activo' : ''; ?>" href="/dashboard">Proyectos</a>
+        <a class="<?php echo ($titulo === 'Crear Proyectos') ? 'activo' : ''; ?>" href="/crear-proyectos">Crear Proyecto</a>
+        <a class="<?php echo ($titulo === 'Perfil') ? 'activo' : ''; ?>"href="/perfil">Perfil</a>
     </nav>
 </aside>
