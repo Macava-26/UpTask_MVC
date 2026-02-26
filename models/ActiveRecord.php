@@ -80,6 +80,14 @@ class ActiveRecord
         return array_shift($resultado);
     }
 
+
+    public static function belongsTo($columna, $valor)
+    {
+        $query = "SELECT * FROM " . static::$tabla . " WHERE {$columna} = '{$valor}'";
+        $resultado = self::consultarSQL($query);
+        return $resultado;
+    }
+
     // SQL para Consultas Avanzadas.
     public static function SQL($consulta)
     {
@@ -97,15 +105,15 @@ class ActiveRecord
         // Insertar en la base de datos
         $query = " INSERT INTO " . static::$tabla . " ( ";
         $query .= join(', ', array_keys($atributos));
-        $query .= " ) VALUES (' ";
+        $query .= " ) VALUES ( '";
         $query .= join("', '", array_values($atributos));
-        $query .= " ') ";
+        $query .= "' ) ";
 
         // Resultado de la consulta
         $resultado = self::$db->query($query);
 
         return [
-            'resultado' =>  $resultado,
+            'resultado' => $resultado,
             'id' => self::$db->insert_id
         ];
     }
@@ -129,7 +137,10 @@ class ActiveRecord
         // debuguear($query);
 
         $resultado = self::$db->query($query);
-        return $resultado;
+        return [
+            'resultado' => $resultado,
+            'id' => $this->id
+        ];
     }
 
     // Eliminar un registro - Toma el ID de Active Record
@@ -144,6 +155,11 @@ class ActiveRecord
     {
         // Consultar la base de datos
         $resultado = self::$db->query($query);
+
+        // Verificar si la consulta fue exitosa
+        if (!$resultado) {
+            return [];
+        }
 
         // Iterar los resultados
         $array = [];

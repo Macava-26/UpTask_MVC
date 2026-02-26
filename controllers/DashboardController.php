@@ -9,16 +9,14 @@ class DashboardController
 {
     public static function index(Router $router)
     {
-
         session_start();
-
         isAuth();
-
-
-
+        $id = $_SESSION['id'];
+        $proyecto = Proyecto::belongsTo('propietarioId',$id);
 
         $router->render('dashboard/index', [
-            'titulo' => 'Proyectos'
+            'titulo' => 'Proyectos',
+            'proyecto' => $proyecto
         ]);
     }
 
@@ -67,14 +65,16 @@ class DashboardController
 
         //Vista del Administrador de Proyecto
         $token = $_GET['id'];
-        if(!$token) header('Location: /dashboard');
+        if (!$token) header('Location: /dashboard');
 
-        $proyecto = Proyecto::where('url',$token);
-        debuguear($proyecto);
+        $proyecto = Proyecto::where('url', $token);
+        if ($proyecto->propietarioId !== $_SESSION['id']) {
+            if (!$token) header('Location: /dashboard');
+        }
 
 
         $router->render('dashboard/proyecto', [
-            'titulo' => 'Nombre del Proyecto'
+            'titulo' => $proyecto->proyecto
         ]);
     }
 
