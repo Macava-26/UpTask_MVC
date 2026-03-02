@@ -3,6 +3,31 @@
 @use 'base/mixins' as m;
 
 
+
+
+.barra-mobile {
+    background-color: v.$morado;
+    padding:  6rem 6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    @include m.tablet{
+        display: none;
+    }
+    h1 {
+        color: v.$blanco;
+        margin: 0;
+    }
+    .menu{
+        img{
+            width: .8rem;
+            &:hover {
+                cursor: pointer;
+            }
+        }
+    }
+}
+
 .barra {
     background: linear-gradient(to left, v.$morado 0%, color.scale(v.$blanco, $lightness: 10%) 100%);
     color: v.$blanco;

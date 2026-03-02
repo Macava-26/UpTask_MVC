@@ -4,15 +4,66 @@
 
 
 .sidebar {
+    opacity: 0;
     background: v.$morado;
     background: radial-gradient(100deg, v.$morado 0%, rgba(188, 70, 252, 1) 100%);
-    padding: 2rem;
+    height: 0;
+    overflow: hidden;
+    transition-property: opacity;
+    transition-duration: 500ms;
 
-    h2 {
-        color: v.$blanco;
-        margin: 0;
-        text-align: center;
+    &.mostrar {
+        opacity: 1;
+        height: auto;
+        padding: 1rem;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgb(0 0 0 /.85);
+
+        @include m.tablet {
+            display: none;
+        }
     }
+
+    &.ocultar{
+        opacity: 0;
+    }
+
+    @include m.tablet {
+        height: 100%;
+        opacity: 1;
+        padding: 2rem;
+        background-color: v.$morado;
+    }
+
+    .contenedor-sidebar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        h2 {
+            color: v.$blanco;
+            margin: 0;
+            text-align: center;
+        }
+
+        .cerrar-menu {
+            display: flex;
+            justify-content: center;
+            height: 2rem;
+            width: 2rem;
+            img {
+                &:hover {
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+
+
 
     .sidebar-nav {
         margin-top: 5rem;
@@ -31,7 +82,7 @@
             &.activo {
                 background-color: color.adjust(v.$morado, $lightness: -30%);
                 border-radius: .5rem;
-                
+
             }
         }
     }
