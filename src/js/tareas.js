@@ -2,12 +2,30 @@
 
     obtenerTareas();
     let tareas = [];
+    let filtradas = [];
 
     //Boton de Modal "Agregar Tareas"
     const nuevaTareaBtn = document.querySelector('#agregar-tarea');
     nuevaTareaBtn.addEventListener('click', function () {
         mostrarFormulario();
     });
+
+    //Filtros de busqueda
+    const filtros = document.querySelectorAll('#filtros input[type="radio"]')
+    filtros.forEach(radio => {
+        radio.addEventListener('input', filtrarTareas);
+    });
+
+    function filtrarTareas(e) {
+        const filtro = e.target.value;
+
+        if (filtro !== '') {
+            filtradas = tareas.filter(tarea => tarea.estado === filtro);
+        } else {
+            filtradas = [];
+        }
+        mostrarTareas();
+    }
 
 
     async function obtenerTareas() {
@@ -28,7 +46,12 @@
 
     function mostrarTareas() {
         limpiarTareas();
-        if (tareas.length === 0) {
+        totalPendientes();
+        totalCompletas();
+
+        const arrayTareas = filtradas.length ? filtradas : tareas;
+
+        if (arrayTareas.length === 0) {
             const contenedorTareas = document.querySelector('#listado-tareas');
 
             const textoNoTareas = document.createElement('LI');
@@ -41,8 +64,7 @@
             0: 'pendiente',
             1: 'completa'
         }
-        tareas.forEach(tarea => {
-
+        arrayTareas.forEach(tarea => {
             const contenedorTarea = document.createElement('LI');
             contenedorTarea.dataset.tareaId = tarea.id;
             contenedorTarea.classList.add('tarea');
@@ -50,7 +72,7 @@
             const nombreTarea = document.createElement('P');
             nombreTarea.textContent = tarea.nombre;
             nombreTarea.ondblclick = function () {
-                mostrarFormulario(editar = true, {...tarea});
+                mostrarFormulario(editar = true, { ...tarea });
             }
 
             const opcionesDiv = document.createElement('DIV');
@@ -88,6 +110,27 @@
 
         });
 
+    }
+    function totalCompletas() {
+        const totalCompletas = tareas.filter(tarea => tarea.estado === "1");
+        const completasRadio = document.querySelector('#completadas');
+
+        if (totalCompletas.length === 0) {
+            completasRadio.disabled = true;
+        } else {
+            completasRadio.disabled = false;
+        }
+    }
+
+    function totalPendientes() {
+        const totalPendientes = tareas.filter(tarea => tarea.estado === "0");
+        const pendientesRadio = document.querySelector('#pendientes');
+
+        if (totalPendientes.length === 0) {
+            pendientesRadio.disabled = true;
+        } else {
+            pendientesRadio.disabled = false;
+        }
     }
 
     function mostrarFormulario(editar = false, tarea = {}) {
@@ -147,7 +190,7 @@
                     return;
                 }
 
-                if(editar) {
+                if (editar) {
                     // Actualizar el nombre en el objeto tarea y enviarlo al servidor
                     tarea.nombre = nombreTarea;
                     actualizarTarea(tarea);
@@ -265,10 +308,10 @@
 
                 // Cerrar modal solo si existe (cuando se edita nombre hay modal, cuando se cambia estado no)
                 const modal = document.querySelector('.modal');
-                if(modal) {
+                if (modal) {
                     modal.remove();
                 }
-                
+
                 // Código anterior - Solo actualizaba el estado manualmente, no sincronizaba nombre desde servidor
                 // Problema: No reflejaba cambios de nombre hasta recargar página
                 // tareas = tareas.map(tareaMemoria => {
@@ -278,7 +321,7 @@
                 //     return tareaMemoria;
                 // });
                 // mostrarTareas();
-                
+
                 // Solución: Obtener todas las tareas actualizadas desde el servidor
                 // Esto sincroniza nombre, estado y cualquier otro cambio + actualiza el DOM
                 await obtenerTareas();
