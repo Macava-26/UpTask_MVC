@@ -37,4 +37,10 @@
             font-size: 1.4rem;
         }
     }
+    .enlace {
+        color:v.$morado;
+        &:hover {
+            color: color.adjust(v.$morado, $lightness: -30%);
+        }
+    }
 }
