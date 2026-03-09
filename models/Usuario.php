@@ -11,6 +11,8 @@ class Usuario extends ActiveRecord
     public $email;
     public $password;
     public $password2;
+    public $password_actual;
+    public $password_nuevo; 
     public $token;
     public $confirmado;
     protected static $tabla = 'usuarios';
@@ -35,6 +37,8 @@ class Usuario extends ActiveRecord
         $this->email = $args['email'] ?? '';
         $this->password = $args['password'] ?? '';
         $this->password2 = $args['password2'] ?? '';
+        $this->password_actual = $args['password_actual'] ?? '';
+        $this->password_nuevo = $args['password_nuevo'] ?? '';
         $this->token = $args['token'] ?? '';
         $this->confirmado = $args['confirmado'] ?? '';
     }
@@ -68,7 +72,7 @@ class Usuario extends ActiveRecord
             self::$alertas['error'][] = 'El Email es Obligatorio';
         }
         if (!filter_var($this->email, FILTER_VALIDATE_EMAIL)) {
-            self::$alertas['error'][] = 'El Email no Valido';
+            self::$alertas['error'][] = 'Email no Valido';
         }
         if (!$this->password) {
             self::$alertas['error'][] = 'El Password es Obligatorio';
@@ -118,14 +122,34 @@ class Usuario extends ActiveRecord
         return self::$alertas;
     }
 
+    public function nuevo_password() : array {
+        if(!$this->password_actual) {
+            self::$alertas['error'][] = 'El Campo no puede ir Vacio';
+        }
+                if(!$this->password_nuevo) {
+            self::$alertas['error'][] = 'El Campo no puede ir Vacio';
+        }
 
-    public function hashPassword()
+        if(strlen($this->password_nuevo) < 6) {
+            self::$alertas['error'][] = 'El password debe contener al menos 6 Caracteres';
+        }
+        return self::$alertas;
+    }
+
+
+
+    public function comprobar_password() : bool {
+        return password_verify($this->password_actual, $this->password);
+
+    }
+
+    public function hashPassword() : void
     {
         $this->password = password_hash($this->password, PASSWORD_BCRYPT);
     }
 
     //Generar TOKEN
-    public function crearToken()
+    public function crearToken() : void
     {
         $this->token = md5(uniqid());
     }

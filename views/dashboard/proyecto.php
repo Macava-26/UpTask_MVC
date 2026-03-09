@@ -2,15 +2,8 @@
 
 
 
-    <button type="button"
-        class="agregar-tarea"
-        id="agregar-tarea">
-        &#43;
-    </button>
-    <div class="contenedor-sm">
-        <div class="contenedor-nueva-tarea">
-        </div>
 
+    <div class="contenedor-sm">
         <div id="filtros" class="filtros">
             <div class="filtros-input">
                 <h2>Filtros:</h2>
@@ -23,6 +16,7 @@
                         checked>
                 </div>
 
+
                 <div class="campo">
                     <label for="completadas">Tareas Completadas</label>
                     <input type="radio"
@@ -30,7 +24,7 @@
                         name="filtro"
                         value="1">
                 </div>
-                                <div class="campo">
+                <div class="campo">
                     <label for="pendientes">Tareas Pendientes</label>
                     <input type="radio"
                         id="pendientes"
@@ -40,8 +34,15 @@
 
             </div>
         </div>
+        <div class="contenedor-nueva-tarea">
+            <button type="button"
+                class="agregar-tarea"
+                id="agregar-tarea">
+                &#43;
+            </button>
 
-        <ul id="listado-tareas" class="listado-tareas"></ul>
+            <ul id="listado-tareas" class="listado-tareas"></ul>
+        </div>
 
     </div>
 

@@ -12,14 +12,14 @@
                 <input  type="password"
                         id="password"
                         name="password_actual"
-                        placeholder="Nuevo password">
+                        placeholder="Password">
             </div>
                     <div class="campo">
-                <label for="password">Comprobar Password:</label>
+                <label for="password">Actualizar Password:</label>
 
                 <input  type="password"
                         name="password_nuevo"
-                        placeholder="Confirma tu Password">
+                        placeholder="Nuevo Password">
             </div>
 
             <input type="submit" value="Guardar Cambios">
