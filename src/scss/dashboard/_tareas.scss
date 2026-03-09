@@ -5,42 +5,24 @@
 
 .contenedor-nueva-tarea {
     display: flex;
-    justify-content: right;
-    text-align: center;
+    flex-direction: column;
 
-}
-
-.principal {
     .agregar-tarea {
         @include m.boton(v.$morado, v.$blanco);
-        border-radius: 100%;
-        position: absolute;
-        bottom: 1rem;
-        right: 1rem;
-        text-align: center;
         font-size: 2.5rem;
-        height: 4.5rem;
-        width: 4.5rem;
-        padding: 0.5rem;
-        z-index: 50;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        order: -1;
 
         @include m.tablet {
+            border-radius: 50%;
             font-size: 3.5rem;
             height: 5.5rem;
             width: 5.5rem;
-            bottom: 1.5rem;
-            right: 1.5rem;
-        }
-
-        @include m.desktop {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            font-size: 5rem;
-            height: 7rem;
-            width: 7rem;
-            z-index: 100;
+            padding: 0;
+            order: 1;
+            align-self: center;
+            margin-top: 2rem;
         }
     }
 }

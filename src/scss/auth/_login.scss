@@ -16,7 +16,10 @@
 
     input[type="submit"] {
         @include m.boton(v.$morado, v.$blanco);
-        margin-left: 75%;
+
+        @include m.tablet {
+            margin-left: 75%;
+        }
     }
 
     .acciones {
