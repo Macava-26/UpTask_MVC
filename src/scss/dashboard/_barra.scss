@@ -7,20 +7,24 @@
 
 .barra-mobile {
     background-color: v.$morado;
-    padding:  6rem 6rem;
+    padding: 6rem 6rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    @include m.tablet{
+
+    @include m.tablet {
         display: none;
     }
+
     h1 {
         color: v.$blanco;
         margin: 0;
     }
-    .menu{
-        img{
+
+    .menu {
+        img {
             width: .8rem;
+
             &:hover {
                 cursor: pointer;
             }
@@ -38,16 +42,17 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+    }
 
-        p {
-            margin: .5rem;
-            color: v.$grisOscuro;
-            font-weight: bold;
-        }
-        span {
-            color: v.$morado;
-            text-transform: none;
-        }
+    p {
+        margin: .5rem;
+        color: v.$grisOscuro;
+        font-weight: bold;
+    }
+
+    span {
+        color: v.$morado;
+        text-transform: none;
     }
 
 
